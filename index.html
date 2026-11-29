@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Signature Impressions | Grade 1 Online Math Lab</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Signature Impressions • Online Math Lab</title>
   <style>
     :root {
       --primary: #4f46e5;
@@ -256,78 +256,238 @@
       .tab-btn { padding: 10px 12px; }
       .clock-layout, .shape-layout { gap: 12px; }
     }
+    /* Mission map and rounds */
+    body { padding: 20px 16px 28px; }
+    main { width: min(100%, 900px); }
+    .mission-header {
+      min-height: 120px;
+      background-color: var(--primary);
+      background-image:
+        radial-gradient(circle at 71% 30%, #fff9 1.5px, transparent 2.5px),
+        radial-gradient(circle at 82% 65%, #fff8 2px, transparent 3px),
+        radial-gradient(circle at 60% 77%, #fff6 1px, transparent 2px),
+        radial-gradient(circle at 91% 22%, #fff6 1px, transparent 2px);
+      background-size: 100% 100%;
+    }
+    .grade-label { margin: 0 0 6px; font-size: .78rem; font-weight: 700; letter-spacing: .11em; }
+    header h1 { font-size: clamp(1.4rem, 5vw, 2.2rem); }
+    .star-badge { margin: 0; white-space: nowrap; font-weight: 750; border-radius: 99px; padding: 8px 15px; background: #ffffff33; }
+    .mission-map {
+      display: flex;
+      gap: 12px 24px;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+    .mission-map h2 { font-size: 1.2rem; margin: 0 0 3px; }
+    .mission-map p { margin: 0; }
+    .map-progress { flex: 1 1 170px; max-width: 250px; min-width: 155px; }
+    .map-progress label { display: block; font-size: .9rem; font-weight: 700; }
+    .map-progress progress { width: 100%; accent-color: var(--secondary); }
+    .tabs { justify-content: flex-start; gap: 8px; margin-bottom: 16px; }
+    .tab-btn { flex: 1 1 auto; padding: 12px; }
+    .tab-btn span { margin-right: 3px; }
+    .tab-btn.active { color: var(--text); transform: none; }
+    .tab-btn[data-completed="true"]::after { content: " ✓" / ""; color: #065f46; font-weight: 900; }
+    .lab-card > h2 { margin-bottom: 5px; }
+    .lab-card > p { margin: 0 0 14px; }
+    .round {
+      padding: 16px 18px;
+      border-radius: 14px;
+      background: var(--bg);
+      border-left: 5px solid var(--primary);
+      margin-top: 14px;
+    }
+    .round[data-finished="true"] { border-color: var(--secondary); }
+    .round-count { color: #4338ca; font-size: .89rem; font-weight: 750; margin: 0 0 6px; }
+    .round-prompt {
+      font-size: clamp(1.22rem, 3.7vw, 1.75rem);
+      font-weight: 750;
+      line-height: 1.25;
+      margin: 0;
+      text-wrap: pretty;
+    }
+    .round-actions { margin-top: 16px; border-top: 1px solid #e2e8f0; padding-top: 15px; }
+    .round-actions .feedback { margin: 0; min-height: 0; }
+    .round-actions .controls { margin-top: 8px; }
+    .round-actions button[disabled] { opacity: .55; }
+    .number-line { margin-bottom: 8px; }
+    .current-position { margin: 8px 0; }
+    .block-box { min-height: 0; }
+    .block-box strong span { margin-left: 6px; }
+    .block-area { min-height: 82px; margin-top: 8px; }
+    .ten-rod { height: 64px; }
+    .cargo-total { align-items: center; }
+    .cargo-total .total-badge { margin: 0; }
+    .settings-line { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+    .settings-line label, .math-tools label { font-weight: 700; }
+    .math-tools { margin-top: 16px; }
+    .math-tools input { margin-left: 8px; }
+    .math-help { margin-top: 14px; }
+    .math-help summary { cursor: pointer; color: #4338ca; font-weight: 700; width: max-content; }
+    .math-help p { margin-bottom: 8px; }
+    .counters { display: grid; grid-template-columns: repeat(5, 30px); gap: 3px; }
+    .counter { width: 28px; height: 28px; border-radius: 50%; background: var(--primary); border: 2px solid #3730a3; }
+    .counter.added { background: var(--accent); border-color: #92400e; }
+    .counter.removed { background: var(--bg); position: relative; }
+    .counter.removed::after { content: ""; position: absolute; top: 10px; left: 1px; width: 21px; height: 3px; background: var(--text); transform: rotate(-45deg); }
+    #clockTools { margin-top: 15px; }
+    #timeChoices button { min-width: 75px; }
+    .shape-choice { display: flex; align-items: center; gap: 6px; }
+    .shape-icon { display: inline-block; width: 17px; height: 17px; background: white; }
+    .shape-icon.circle { border-radius: 50%; }
+    .shape-icon.rectangle { width: 23px; height: 13px; }
+    .shape-icon.triangle { clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+    #fractionTools { margin-top: 12px; }
+    .mission-checklist { list-style: none; margin: 15px 0 0; padding: 0; }
+    .mission-checklist li { margin: 6px 0; }
+    .mission-checklist button { width: min(100%, 280px); text-align: left; }
+    .certificate-form { display: grid; gap: 14px; max-width: 600px; }
+    .certificate-form label { display: block; font-weight: 700; }
+    .certificate-form input:not([type="checkbox"]) {
+      display: block;
+      width: min(100%, 390px);
+      min-height: 42px;
+      border: 2px solid #cbd5e1;
+      border-radius: 8px;
+      color: var(--text);
+      font: inherit;
+      padding: 8px;
+    }
+    label.workbook-confirm { font-weight: 400; }
+    .certificate-form button { justify-self: start; }
+    #printCertificate { display: none; }
+    @media (max-width: 480px) {
+      .tab-btn { flex-basis: 40%; text-align: left; }
+      .round { padding: 12px 14px; }
+      .mission-header { min-height: 95px; }
+    }
+    @page { size: letter landscape; margin: .45in; }
+    @media print {
+      body { display: block; padding: 0; background: white; }
+      body > :not(#printCertificate) { display: none !important; }
+      #printCertificate { display: block; padding: .12in; border: 4px solid #4f46e5; text-align: center; break-inside: avoid; }
+      .certificate-border { border: 2px solid #b45309; padding: .29in .35in .44in; min-height: 6.35in; }
+      .certificate-brand { color: #4338ca; letter-spacing: .18em; font-size: 13pt; font-weight: 800; }
+      .certificate-award { color: #92400e; font-size: 28pt; margin: .08in 0; }
+      .certificate-border h2 { margin: .06in 0 .22in; font-size: 34pt; font-family: Georgia, serif; }
+      .certificate-border p { margin: .12in 0; }
+      .certificate-name { font-family: Georgia, serif; font-size: 28pt; font-weight: 700; overflow-wrap: anywhere; }
+      .certificate-program { font-size: 17pt; font-weight: 750; }
+      .certificate-signoff { display: flex; justify-content: center; gap: .55in; margin: .4in auto 0; }
+      .certificate-signoff div { width: 2.4in; font-size: 10pt; }
+      .certificate-signoff span { display: block; min-height: .23in; border-bottom: 1px solid #334155; margin-bottom: 5px; }
+    }
+
   </style>
 </head>
 <body>
-
-  <header>
-    <h1>🚀 Signature Impressions • Online Math Lab</h1>
-    <span>Grade 1 • Stars: <b id="starCount" aria-live="polite">0</b> ⭐</span>
+  <header class="mission-header">
+    <div>
+      <p class="grade-label">SIGNATURE IMPRESSIONS • GRADE 1</p>
+      <h1>🚀 Online Math Lab</h1>
+    </div>
+    <p class="star-badge">⭐ <b id="starCount" aria-live="polite">0</b> stars</p>
   </header>
 
-  <nav class="tabs" aria-label="Math activities">
-    <button class="tab-btn active" aria-current="true" onclick="openTab('numline', this)">1. Number Line (0–20)</button>
-    <button class="tab-btn" onclick="openTab('baseten', this)">2. Tens & Ones Builder</button>
-    <button class="tab-btn" onclick="openTab('practice', this)">3. Quick Practice Quiz</button>
-    <button class="tab-btn" onclick="openTab('clock', this)">4. Telling Time Clock</button>
-    <button class="tab-btn" onclick="openTab('shapes', this)">5. 2D Shapes &amp; Fractions</button>
-  </nav>
-
-  <!-- TOOL 1: NUMBER LINE -->
-  <div id="numline" class="lab-card active">
-    <h2>Interactive Number Line (0–20)</h2>
-    <p>Pick a number to land your rocket. Fly forward (+1) or backward (−1) to count along the number line.</p>
-    <div class="number-line" id="numberLineContainer"></div>
-    <p style="font-size: 1.2rem;">Current Number: <b id="currentNumDisplay" aria-live="polite">0</b></p>
-    <div class="controls">
-      <button class="action" onclick="hop(-1)">⬅ Fly Back (−1)</button>
-      <button class="action" onclick="hop(1)">Fly Forward (+1) ➡</button>
-      <button class="action secondary" onclick="setNum(0)">Reset to 0</button>
-    </div>
-  </div>
-
-  <!-- TOOL 2: BASE TEN BLOCKS -->
-  <div id="baseten" class="lab-card">
-    <h2>Place Value: Tens & Ones Builder</h2>
-    <p>Click the buttons below to add Tens rods and Ones cubes to build any two-digit number.</p>
-    <div class="controls">
-      <button class="action" onclick="addBlock('ten')">+ Add 1 Ten (10)</button>
-      <button class="action" style="background:#f59e0b;" onclick="addBlock('one')">+ Add 1 One (1)</button>
-      <button class="action secondary" onclick="clearBlocks()">Clear Board</button>
-    </div>
-    <div class="blocks-workspace">
-      <div class="block-box">
-        <strong>Tens (<span id="tensCount">0</span>)</strong>
-        <div id="tensArea"></div>
+  <main>
+    <div class="mission-map">
+      <div>
+        <h2>Space Mission Map</h2>
+        <p>Finish five missions to earn your certificate. Every correct answer earns a star!</p>
       </div>
-      <div class="block-box">
-        <strong>Ones (<span id="onesCount">0</span>)</strong>
-        <div id="onesArea"></div>
+      <div class="map-progress">
+        <label for="mapProgress" id="mapLabel">0 of 5 missions complete</label>
+        <progress id="mapProgress" max="5" value="0">0 of 5</progress>
       </div>
     </div>
-    <div class="total-badge">Total Number: <span id="totalValue">0</span></div>
-  </div>
 
-  <!-- TOOL 3: PRACTICE QUIZ -->
-  <div id="practice" class="lab-card">
-    <h2>Grade 1 Addition & Subtraction Practice</h2>
-    <p>Solve the problem below and click Check Answer to earn stars!</p>
-    <div class="quiz-box">
-      <div class="problem-text" id="problemText">5 + 3 = ?</div>
-      <input type="number" id="userAnswer" aria-label="Your answer" inputmode="numeric" placeholder="?" />
-      <div class="controls quiz-actions">
-        <button class="action" onclick="checkAnswer()">Check Answer</button>
-        <button class="action secondary" onclick="newProblem()">Next Problem</button>
+    <nav class="tabs" aria-label="Math activities">
+      <button class="tab-btn active" aria-current="true" aria-controls="numline" data-tab="numline"><span aria-hidden="true">🚀</span> Rocket Landing</button>
+      <button class="tab-btn" aria-controls="baseten" data-tab="baseten"><span aria-hidden="true">📦</span> Cargo Builder</button>
+      <button class="tab-btn" aria-controls="practice" data-tab="practice"><span aria-hidden="true">☄️</span> Meteor Math</button>
+      <button class="tab-btn" aria-controls="clock" data-tab="clock"><span aria-hidden="true">🕒</span> Mission Clock</button>
+      <button class="tab-btn" aria-controls="shapes" data-tab="shapes"><span aria-hidden="true">🛰️</span> Shape Station</button>
+      <button class="tab-btn" aria-controls="certificate" data-tab="certificate"><span aria-hidden="true">🏅</span> Certificate</button>
+    </nav>
+
+    <section id="numline" class="lab-card active" aria-labelledby="numlineTitle">
+      <h2 id="numlineTitle" tabindex="-1">Rocket Landing</h2>
+      <p>Fly your rocket along the number line from 0 to 20.</p>
+      <div class="round" id="rocketRound"></div>
+      <div id="rocketTools">
+        <div class="number-line" id="numberLineContainer" role="group" aria-label="Number line from 0 to 20"></div>
+        <p class="current-position">Rocket position <b id="currentNumDisplay" aria-live="polite">0</b></p>
+        <div class="controls">
+          <button class="action" type="button" id="flyBack">← Fly Back (−1)</button>
+          <button class="action" type="button" id="flyForward">Fly Forward (+1) →</button>
+          <button class="action secondary" type="button" id="resetFlight">Back to Start</button>
+        </div>
       </div>
-      <div class="feedback" id="feedbackText" role="status"></div>
-    </div>
-  </div>
+    </section>
 
-  <!-- TOOL 4: TELLING TIME -->
-  <div id="clock" class="lab-card">
-    <h2>Telling Time Clock</h2>
-    <p>Set the clock to an hour or half-hour. Then try reading the clock yourself.</p>
-    <div class="clock-layout">
+    <section id="baseten" class="lab-card" aria-labelledby="basetenTitle">
+      <h2 id="basetenTitle" tabindex="-1">Cargo Builder</h2>
+      <p>Pack cargo in bundles of ten and single pieces.</p>
+      <div class="round" id="cargoRound"></div>
+      <div id="cargoTools">
+        <div class="blocks-workspace">
+          <div class="block-box">
+            <strong>Tens bundles <span id="tensCount">0</span></strong>
+            <div id="tensArea" class="block-area" aria-hidden="true"></div>
+            <div class="controls">
+              <button class="action" type="button" id="addTen">+ Add a Ten</button>
+              <button class="action secondary" type="button" id="removeTen">− Remove a Ten</button>
+            </div>
+          </div>
+          <div class="block-box">
+            <strong>Single pieces <span id="onesCount">0</span></strong>
+            <div id="onesArea" class="block-area" aria-hidden="true"></div>
+            <div class="controls">
+              <button class="action" type="button" id="addOne">+ Add a One</button>
+              <button class="action secondary" type="button" id="removeOne">− Remove a One</button>
+            </div>
+          </div>
+        </div>
+        <div class="controls cargo-total">
+          <output class="total-badge" id="totalValue" aria-live="polite">Cargo total 0</output>
+          <button class="action secondary" type="button" id="clearCargo">Clear Board</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="practice" class="lab-card" aria-labelledby="practiceTitle">
+      <h2 id="practiceTitle" tabindex="-1">Meteor Math</h2>
+      <p>Solve addition, subtraction, and space story problems within 20.</p>
+      <div class="settings-line">
+        <label for="mathMode">Pick your practice</label>
+        <select id="mathMode">
+          <option value="mixed">Addition &amp; Subtraction</option>
+          <option value="addition">Addition</option>
+          <option value="subtraction">Subtraction</option>
+        </select>
+      </div>
+      <div class="round" id="mathRound"></div>
+      <div id="mathTools" class="math-tools">
+        <label for="userAnswer">Your answer</label>
+        <input type="number" id="userAnswer" inputmode="numeric" min="0" max="20" step="1" autocomplete="off">
+        <details id="mathHelp" class="math-help">
+          <summary>Show counters</summary>
+          <p id="counterDirections"></p>
+          <div id="counters" class="counters" aria-hidden="true"></div>
+        </details>
+      </div>
+    </section>
+
+    <section id="clock" class="lab-card" aria-labelledby="clockTitle">
+      <h2 id="clockTitle" tabindex="-1">Mission Clock</h2>
+      <p>Read the clock to find out when the crew lifts off, lands, or checks in.</p>
+      <div class="settings-line">
+        <button class="action secondary" id="clockMode" type="button">Explore the Clock</button>
+      </div>
+      <div class="round" id="clockRound"></div>
+      <div class="clock-layout" id="clockTools">
       <svg id="clockFace" class="clock-face" viewBox="0 0 240 240" role="img" aria-label="Analog clock">
         <circle cx="120" cy="120" r="114" fill="var(--bg)" stroke="var(--primary)" stroke-width="5" />
         <g id="clockNumbers"></g>
@@ -335,200 +495,447 @@
         <line id="minuteHand" x1="120" y1="120" x2="120" y2="45" stroke="var(--primary)" stroke-width="5" stroke-linecap="round" />
         <circle cx="120" cy="120" r="5" fill="var(--accent)" />
       </svg>
-      <div class="activity-controls">
-        <div id="clockPractice">
-          <div class="clock-label">
-            <label for="clockHour">Choose an hour</label>
-            <select id="clockHour"></select>
+        <div class="activity-controls">
+          <div id="clockPractice" hidden>
+            <div class="clock-label">
+              <label for="clockHour">Choose an hour</label>
+              <select id="clockHour"></select>
+            </div>
+            <div class="controls">
+              <button class="action" type="button" data-minute="0" aria-pressed="true">On the Hour (:00)</button>
+              <button class="action" type="button" data-minute="30" aria-pressed="false">Half Past (:30)</button>
+            </div>
+            <p class="total-badge" id="digitalTime" aria-live="polite">1:00</p>
+            <p>The short hand shows the hour. The long hand shows the minutes.</p>
           </div>
-          <div class="controls">
-            <button class="action" type="button" data-minute="0" aria-pressed="true">On the hour (:00)</button>
-            <button class="action" type="button" data-minute="30" aria-pressed="false">Half past (:30)</button>
-          </div>
-          <p class="total-badge" id="digitalTime" aria-live="polite">1:00</p>
-          <p>The short hand shows the hour. The long hand shows the minutes.</p>
-          <button class="action" id="quizClock" type="button">Quiz Me</button>
-        </div>
-        <div id="clockQuiz" hidden>
-          <p><strong>What time is on the clock?</strong></p>
-          <div class="controls" id="timeChoices" role="group" aria-label="Choose the time"></div>
-          <p class="feedback" id="timeFeedback" role="status"></p>
-          <div class="controls">
-            <button class="action" id="nextTime" type="button" hidden>Next Clock</button>
-            <button class="action secondary" id="backToClock" type="button">Back to Practice</button>
-          </div>
+          <div class="controls" id="timeChoices" role="group" aria-label="Choose a time"></div>
         </div>
       </div>
-    </div>
-  </div>
+    </section>
 
-  <!-- TOOL 5: SHAPES AND FRACTIONS -->
-  <div id="shapes" class="lab-card">
-    <h2>2D Shapes &amp; Fractions</h2>
-    <p>Choose a shape, then tap one piece to shade it. Each piece is the same size.</p>
-    <div class="controls" id="shapeChoices" role="group" aria-label="Choose a shape">
-      <button class="action" type="button" data-shape="circle" aria-pressed="true">Circle</button>
-      <button class="action" type="button" data-shape="square" aria-pressed="false">Square</button>
-      <button class="action" type="button" data-shape="rectangle" aria-pressed="false">Rectangle</button>
-      <button class="action" type="button" data-shape="triangle" aria-pressed="false">Triangle</button>
-    </div>
-    <p class="shape-facts" id="shapeFacts" role="status"></p>
-    <div class="shape-layout">
-      <svg id="fractionShape" class="fraction-shape" viewBox="0 0 240 220" role="group" aria-label="Circle divided into equal parts"></svg>
-      <div class="activity-controls">
-        <div class="controls" id="fractionChoices" role="group" aria-label="Choose equal parts">
-          <button class="action" type="button" data-parts="2" aria-pressed="true">Make halves (1/2)</button>
-          <button class="action" type="button" data-parts="4" aria-pressed="false">Make fourths (1/4)</button>
-          <button class="action secondary" id="clearShade" type="button">Clear Shading</button>
+    <section id="shapes" class="lab-card" aria-labelledby="shapesTitle">
+      <h2 id="shapesTitle" tabindex="-1">Shape Station</h2>
+      <p>Find the right parts for the space station and shade equal pieces on its panels.</p>
+      <div class="settings-line"><button class="action secondary" id="shapeMode" type="button">Explore Shapes</button></div>
+      <div class="round" id="shapeRound"></div>
+      <div id="shapeTools">
+        <div class="controls" id="shapeChoices" role="group" aria-label="Choose a shape">
+          <button class="action shape-choice" type="button" data-shape="circle" aria-pressed="false"><i class="shape-icon circle" aria-hidden="true"></i>Circle</button>
+          <button class="action shape-choice" type="button" data-shape="square" aria-pressed="false"><i class="shape-icon square" aria-hidden="true"></i>Square</button>
+          <button class="action shape-choice" type="button" data-shape="rectangle" aria-pressed="false"><i class="shape-icon rectangle" aria-hidden="true"></i>Rectangle</button>
+          <button class="action shape-choice" type="button" data-shape="triangle" aria-pressed="false"><i class="shape-icon triangle" aria-hidden="true"></i>Triangle</button>
         </div>
-        <p class="fraction-status" id="fractionStatus" role="status"></p>
+        <p class="shape-facts" id="shapeFacts" role="status" hidden></p>
+        <div class="shape-layout" id="fractionTools" hidden>
+          <svg id="fractionShape" class="fraction-shape" viewBox="0 0 240 220" role="group" aria-label="Shape divided into equal parts"></svg>
+          <div class="activity-controls">
+            <div class="controls" id="fractionChoices" role="group" aria-label="Choose equal parts">
+              <button class="action" type="button" data-parts="2" aria-pressed="false">Make Halves</button>
+              <button class="action" type="button" data-parts="4" aria-pressed="false">Make Fourths</button>
+              <button class="action secondary" id="clearShade" type="button">Clear Shading</button>
+            </div>
+            <p class="fraction-status" id="fractionStatus" role="status"></p>
+          </div>
+        </div>
       </div>
-    </div>
-  </div>
+    </section>
+
+    <section id="certificate" class="lab-card" aria-labelledby="certificateTitle">
+      <h2 id="certificateTitle" tabindex="-1">Flight Crew Certificate</h2>
+      <div id="certificateLocked">
+        <p>Finish all five missions to unlock your certificate.</p>
+        <ul id="missionChecklist" class="mission-checklist"></ul>
+      </div>
+      <div id="certificateUnlocked" hidden>
+        <p>All five missions are complete! Add the student’s name to print the certificate or save it as a PDF.</p>
+        <form id="certificateForm" class="certificate-form">
+          <div><label for="studentName">Student’s name</label><input type="text" id="studentName" maxlength="70" required autocomplete="off"></div>
+          <div><label for="completionDate">Completion date</label><input type="date" id="completionDate" required></div>
+          <label class="workbook-confirm"><input type="checkbox" id="workbookComplete"> I’m a parent or teacher and I confirm the student also completed the Grade 1 Math Workbook.</label>
+          <button class="action" type="submit">Print Certificate</button>
+        </form>
+      </div>
+    </section>
+  </main>
 
   <footer>© Signature Impressions • Interactive Learning Lab</footer>
 
+  <article id="printCertificate" lang="en" aria-label="Printable completion certificate">
+    <div class="certificate-border">
+      <p class="certificate-brand">SIGNATURE IMPRESSIONS</p>
+      <p class="certificate-award" aria-hidden="true">★</p>
+      <h2>Certificate of Completion</h2>
+      <p>This certificate is awarded to</p>
+      <p class="certificate-name" id="printedName"></p>
+      <p>for completing the</p>
+      <p class="certificate-program" id="printedProgram">Grade 1 Online Math Lab</p>
+      <div class="certificate-signoff">
+        <div><span id="printedDate"></span><b>Date</b></div>
+        <div><span></span><b>Parent or Teacher</b></div>
+      </div>
+    </div>
+  </article>
+
   <script>
-    // Tab Navigation
-    function openTab(tabId, btn) {
-      document.querySelectorAll('.lab-card').forEach(c => c.classList.remove('active'));
-      document.querySelectorAll('.tab-btn').forEach(button => {
-        button.classList.remove('active');
-        button.removeAttribute('aria-current');
-      });
-      document.getElementById(tabId).classList.add('active');
-      btn.classList.add('active');
-      btn.setAttribute('aria-current', 'true');
-      if (tabId === 'numline') scrollToNumber();
-    }
-
-    // Tool 1: Number Line Logic
-    let currentNum = 0;
-    const nlContainer = document.getElementById('numberLineContainer');
-    for (let i = 0; i <= 20; i++) {
-      const node = document.createElement('button');
-      node.type = 'button';
-      node.setAttribute('aria-pressed', i === 0);
-      node.className = 'num-node' + (i === 0 ? ' selected' : '');
-      node.innerText = i;
-      node.id = 'node-' + i;
-      node.onclick = () => setNum(i);
-      nlContainer.appendChild(node);
-    }
-    function setNum(n) {
-      if (n < 0 || n > 20) return;
-      const previous = document.getElementById('node-' + currentNum);
-      previous.classList.remove('selected');
-      previous.setAttribute('aria-pressed', 'false');
-      currentNum = n;
-      const selected = document.getElementById('node-' + currentNum);
-      selected.classList.add('selected');
-      selected.setAttribute('aria-pressed', 'true');
-      document.getElementById('currentNumDisplay').innerText = currentNum;
-      scrollToNumber();
-    }
-    function scrollToNumber() {
-      const selected = document.getElementById('node-' + currentNum);
-      const track = nlContainer.getBoundingClientRect();
-      const marker = selected.getBoundingClientRect();
-      if (marker.left < track.left + 8) nlContainer.scrollLeft += marker.left - track.left - 12;
-      if (marker.right > track.right - 8) nlContainer.scrollLeft += marker.right - track.right + 12;
-    }
-    function hop(step) { setNum(currentNum + step); }
-
-    // Tool 2: Base-Ten Blocks Logic
-    let tens = 0, ones = 0;
-    function addBlock(type) {
-      if (type === 'ten' && tens < 9) {
-        tens++;
-        const rod = document.createElement('div');
-        rod.className = 'ten-rod';
-        document.getElementById('tensArea').appendChild(rod);
-      } else if (type === 'one' && ones < 9) {
-        ones++;
-        const cube = document.createElement('div');
-        cube.className = 'one-cube';
-        document.getElementById('onesArea').appendChild(cube);
-      }
-      updatePlaceValue();
-    }
-    function clearBlocks() {
-      tens = 0; ones = 0;
-      document.getElementById('tensArea').innerHTML = '';
-      document.getElementById('onesArea').innerHTML = '';
-      updatePlaceValue();
-    }
-    function updatePlaceValue() {
-      document.getElementById('tensCount').innerText = tens;
-      document.getElementById('onesCount').innerText = ones;
-      document.getElementById('totalValue').innerText = (tens * 10) + ones;
-    }
-
-    // Tool 3: Practice Quiz Logic
-    let correctAns = 8, stars = 0;
-    function newProblem() {
-      const isAdd = Math.random() > 0.4;
-      let a = Math.floor(Math.random() * 10) + 1;
-      let b = Math.floor(Math.random() * 10) + 1;
-      if (!isAdd && a < b) [a, b] = [b, a];
-      correctAns = isAdd ? a + b : a - b;
-      document.getElementById('problemText').textContent = `${a} ${isAdd ? '+' : '−'} ${b} = ?`;
-      answerInput.value = '';
-      answerInput.readOnly = false;
-      showFeedback(mathFeedback, '');
-      answerInput.focus();
-    }
-
-    const answerInput = document.getElementById('userAnswer');
-    const mathFeedback = document.getElementById('feedbackText');
-
-    function awardStar() {
-      stars++;
-      document.getElementById('starCount').textContent = stars;
-    }
-
-    function showFeedback(element, message, state = '') {
-      element.textContent = message;
-      element.classList.toggle('correct', state === 'correct');
-      element.classList.toggle('retry', state === 'retry');
-    }
-
-    function checkAnswer() {
-      if (answerInput.readOnly) return;
-      if (answerInput.value.trim() === '') {
-        showFeedback(mathFeedback, 'Type your answer first.', 'retry');
-        return;
-      }
-      if (Number(answerInput.value) === correctAns) {
-        answerInput.readOnly = true;
-        awardStar();
-        showFeedback(mathFeedback, 'You got it! +1 star ⭐', 'correct');
-      } else {
-        showFeedback(mathFeedback, 'Try again. You can use the number line to help!', 'retry');
-      }
-    }
-
-    answerInput.addEventListener('keydown', event => {
-      if (event.key === 'Enter') checkAnswer();
-    });
-
-    // Tool 4: Analog clock and time quiz
-    const clockHour = document.getElementById('clockHour');
-    const clockFace = document.getElementById('clockFace');
-    const clockNumbers = document.getElementById('clockNumbers');
-    const hourHand = document.getElementById('hourHand');
-    const minuteHand = document.getElementById('minuteHand');
-    const digitalTime = document.getElementById('digitalTime');
-    const clockPractice = document.getElementById('clockPractice');
-    const clockQuiz = document.getElementById('clockQuiz');
-    const timeChoices = document.getElementById('timeChoices');
-    const timeFeedback = document.getElementById('timeFeedback');
-    const nextTime = document.getElementById('nextTime');
-    const quizClock = document.getElementById('quizClock');
-    const minuteButtons = [...clockPractice.querySelectorAll('[data-minute]')];
+    const byId = id => document.getElementById(id);
+    const query = (selector, root = document) => [...root.querySelectorAll(selector)];
+    const random = (min, max) => min + Math.floor(Math.random() * (max - min + 1));
     const svgNS = 'http://www.w3.org/2000/svg';
+    const panels = query('.lab-card');
+    const tabButtons = query('[data-tab]');
+    const missionIds = ['numline', 'baseten', 'practice', 'clock', 'shapes'];
+    const progressKey = 'signature-impressions-grade1-missions';
+    let stars = 0;
+    const completed = new Set();
+    const missions = {};
+    let activePanel = 'numline';
+
+    try {
+      const saved = JSON.parse(localStorage.getItem(progressKey));
+      if (Number.isSafeInteger(saved?.stars) && saved.stars >= 0) stars = saved.stars;
+      if (Array.isArray(saved?.completed)) {
+        for (const id of missionIds) {
+          if (saved.completed.includes(id)) completed.add(id);
+        }
+      }
+    } catch {
+      // The activities also work when browser storage is unavailable.
+    }
+
+    function saveProgress() {
+      try {
+        localStorage.setItem(progressKey, JSON.stringify({ stars, completed: [...completed] }));
+      } catch {
+        // Keep progress in memory for the current visit.
+      }
+    }
+
+    function shuffled(items) {
+      const copy = [...items];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = random(0, i);
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function makeButton(label, variation = '') {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = variation ? 'action ' + variation : 'action';
+      button.textContent = label;
+      return button;
+    }
+
+    function openTab(id) {
+      activePanel = id;
+      panels.forEach(panel => panel.classList.toggle('active', panel.id === id));
+      tabButtons.forEach(tab => {
+        const selected = tab.dataset.tab === id;
+        tab.classList.toggle('active', selected);
+        if (selected) tab.setAttribute('aria-current', 'true');
+        else tab.removeAttribute('aria-current');
+      });
+      if (id === 'numline') scrollToRocket();
+      if (id === 'certificate') updateProgress();
+      byId(id + 'Title').focus({ preventScroll: true });
+    }
+
+    tabButtons.forEach(button => button.addEventListener('click', () => openTab(button.dataset.tab)));
+
+    function updateProgress() {
+      byId('starCount').textContent = stars;
+      byId('mapLabel').textContent = `${completed.size} of ${missionIds.length} missions complete`;
+      byId('mapProgress').value = completed.size;
+      for (const tab of tabButtons) tab.dataset.completed = completed.has(tab.dataset.tab);
+      const finished = completed.size === missionIds.length;
+      byId('certificateLocked').hidden = finished;
+      byId('certificateUnlocked').hidden = !finished;
+      if (activePanel !== 'certificate' || finished) return;
+      const checklist = byId('missionChecklist');
+      checklist.replaceChildren();
+      for (const id of missionIds) {
+        const item = document.createElement('li');
+        const button = makeButton(`${completed.has(id) ? '✓' : '○'} ${byId(id + 'Title').textContent}`, 'secondary');
+        button.addEventListener('click', () => openTab(id));
+        item.append(button);
+        checklist.append(item);
+      }
+    }
+
+    // Each mission shares the same round, feedback, and completion controls.
+    function mountMission(id, promptId, toolsId, rules) {
+      const round = byId(promptId);
+      const tools = byId(toolsId);
+      const count = document.createElement('p');
+      count.className = 'round-count';
+      const prompt = document.createElement('p');
+      prompt.className = 'round-prompt';
+      prompt.tabIndex = -1;
+      round.append(count, prompt);
+
+      const actions = document.createElement('div');
+      actions.className = 'round-actions';
+      const feedback = document.createElement('p');
+      feedback.className = 'feedback';
+      feedback.setAttribute('role', 'status');
+      const controls = document.createElement('div');
+      controls.className = 'controls';
+      const check = makeButton('Check Answer');
+      const next = makeButton('Next Question');
+      const replay = makeButton('Play Again', 'secondary');
+      const continueButton = makeButton('Next Mission');
+      controls.append(check, next, continueButton, replay);
+      actions.append(feedback, controls);
+      tools.after(actions);
+
+      let deck;
+      let index;
+      let phase;
+      let exploring = false;
+
+      function showFeedback(message, state = '') {
+        feedback.textContent = message;
+        feedback.classList.toggle('correct', state === 'correct');
+        feedback.classList.toggle('retry', state === 'retry');
+      }
+
+      function displayQuestion(focus = false) {
+        phase = 'answer';
+        round.dataset.finished = 'false';
+        count.textContent = `Question ${index + 1} of ${deck.length}`;
+        prompt.textContent = deck[index].prompt;
+        showFeedback('');
+        check.hidden = false;
+        next.hidden = true;
+        continueButton.hidden = true;
+        replay.hidden = true;
+        tools.hidden = false;
+        tools.inert = false;
+        rules.setup(deck[index]);
+        if (focus) prompt.focus();
+      }
+
+      function restart(focus = false) {
+        deck = rules.deck();
+        index = 0;
+        displayQuestion(focus);
+      }
+
+      function submit() {
+        if (phase !== 'answer' || exploring) return;
+        const result = rules.check(deck[index]);
+        if (!result.correct) {
+          showFeedback(result.message, 'retry');
+          return;
+        }
+        phase = 'correct';
+        stars++;
+        const isLastQuestion = index + 1 === deck.length;
+        if (isLastQuestion) completed.add(id);
+        updateProgress();
+        saveProgress();
+        showFeedback(`${result.message} +1 star ⭐`, 'correct');
+        next.textContent = isLastQuestion ? 'See Mission Results' : 'Next Question';
+        next.hidden = false;
+        next.focus({ preventScroll: true });
+        check.hidden = true;
+        tools.inert = true;
+      }
+
+      function advance() {
+        if (phase !== 'correct') return;
+        index++;
+        if (index < deck.length) {
+          displayQuestion(true);
+          return;
+        }
+        phase = 'finished';
+        round.dataset.finished = 'true';
+        count.textContent = 'Mission complete';
+        prompt.textContent = `🏅 You solved all ${deck.length} questions!`;
+        tools.hidden = true;
+        next.hidden = true;
+        replay.hidden = false;
+        continueButton.textContent = completed.size === missionIds.length ? 'Get My Certificate' : 'Next Mission';
+        continueButton.hidden = false;
+        showFeedback('');
+        prompt.focus();
+      }
+
+      function explore(enabled) {
+        exploring = enabled;
+        round.hidden = enabled;
+        actions.hidden = enabled;
+        tools.hidden = !enabled && phase === 'finished';
+        tools.inert = !enabled && phase === 'correct';
+        if (!enabled && phase !== 'finished') rules.setup(deck[index], phase === 'correct');
+      }
+
+      check.addEventListener('click', submit);
+      next.addEventListener('click', advance);
+      replay.addEventListener('click', () => restart(true));
+      continueButton.addEventListener('click', () => {
+        const start = missionIds.indexOf(id) + 1;
+        const rotated = [...missionIds.slice(start), ...missionIds.slice(0, start)];
+        openTab(rotated.find(key => !completed.has(key)) ?? 'certificate');
+      });
+      restart();
+      return { submit, restart, explore };
+    }
+
+    // Rocket Landing: count forward, count back, or find a missing planet.
+    let rocketPosition = 0;
+    let launchPosition = 0;
+    const numberLine = byId('numberLineContainer');
+    const numberNodes = [];
+    for (let i = 0; i <= 20; i++) {
+      const node = makeButton(String(i));
+      node.className = 'num-node';
+      node.setAttribute('aria-pressed', 'false');
+      node.addEventListener('click', () => moveRocket(i));
+      numberNodes.push(node);
+      numberLine.append(node);
+    }
+
+    function scrollToRocket() {
+      const track = numberLine.getBoundingClientRect();
+      const node = numberNodes[rocketPosition].getBoundingClientRect();
+      if (node.left < track.left + 8) numberLine.scrollLeft += node.left - track.left - 12;
+      if (node.right > track.right - 8) numberLine.scrollLeft += node.right - track.right + 12;
+    }
+
+    function moveRocket(position) {
+      if (position < 0 || position > 20) return;
+      numberNodes[rocketPosition].classList.remove('selected');
+      numberNodes[rocketPosition].setAttribute('aria-pressed', 'false');
+      rocketPosition = position;
+      numberNodes[position].classList.add('selected');
+      numberNodes[position].setAttribute('aria-pressed', 'true');
+      byId('currentNumDisplay').textContent = position;
+      if (activePanel === 'numline') scrollToRocket();
+    }
+
+    function rocketDeck() {
+      const starts = shuffled(Array.from({ length: 12 }, (_, index) => index + 4));
+      const flight = (start, step) => ({
+        start,
+        answer: start + step,
+        prompt: `Start at ${start}. Fly ${Math.abs(step)} spaces ${step > 0 ? 'forward' : 'backward'}. Where will you land?`,
+        hint: `Start at ${start} and count each jump ${step > 0 ? 'to the right' : 'to the left'}.`
+      });
+      const missing = starts[4];
+      return [
+        flight(starts[0], random(2, 4)),
+        flight(starts[1], -random(2, 4)),
+        {
+          start: missing - 1, answer: missing,
+          prompt: `Find the missing planet number. ${missing - 1}, ___, ${missing + 1}.`,
+          hint: `Count one forward from ${missing - 1}.`
+        },
+        flight(starts[2], random(3, 5)),
+        flight(starts[3], -random(2, 4))
+      ];
+    }
+
+    byId('flyBack').addEventListener('click', () => moveRocket(rocketPosition - 1));
+    byId('flyForward').addEventListener('click', () => moveRocket(rocketPosition + 1));
+    byId('resetFlight').addEventListener('click', () => moveRocket(launchPosition));
+
+    // Cargo Builder: create tens and ones to match a cargo order.
+    let tens = 0;
+    let ones = 0;
+
+    function drawCargo() {
+      byId('tensCount').textContent = tens;
+      byId('onesCount').textContent = ones;
+      byId('totalValue').textContent = `Cargo total ${tens * 10 + ones}`;
+      for (const [area, count, className] of [['tensArea', tens, 'ten-rod'], ['onesArea', ones, 'one-cube']]) {
+        const blocks = Array.from({ length: count }, () => {
+          const block = document.createElement('span');
+          block.className = className;
+          return block;
+        });
+        byId(area).replaceChildren(...blocks);
+      }
+    }
+
+    function setCargo(nextTens, nextOnes) {
+      tens = Math.max(0, Math.min(9, nextTens));
+      ones = Math.max(0, Math.min(9, nextOnes));
+      drawCargo();
+    }
+
+    const cargoDeck = () => {
+      const cargoCodes = [random(11, 19), random(21, 39), random(41, 69), random(71, 99)];
+      const destinations = ['the supply ship', 'the rover', 'the space station', 'the shuttle'];
+      const moonBaseOrder = 10 * random(4, 9);
+      const orders = cargoCodes.map((total, index) => ({
+        total, prompt: `Pack ${total} pieces of cargo for ${destinations[index]}.`
+      }));
+      return [...orders, { total: moonBaseOrder, prompt: `Pack ${moonBaseOrder} pieces for the moon base. Use bundles of ten.` }];
+    };
+
+    byId('addTen').addEventListener('click', () => setCargo(tens + 1, ones));
+    byId('removeTen').addEventListener('click', () => setCargo(tens - 1, ones));
+    byId('addOne').addEventListener('click', () => setCargo(tens, ones + 1));
+    byId('removeOne').addEventListener('click', () => setCargo(tens, ones - 1));
+    byId('clearCargo').addEventListener('click', () => setCargo(0, 0));
+
+    // Meteor Math: solve equations and short story problems using counters if needed.
+    const mathMode = byId('mathMode');
+    const answerInput = byId('userAnswer');
+
+    function mathDeck() {
+      const mode = mathMode.value;
+      const operations = mode === 'mixed' ? ['+', '−', '+', '−', shuffled(['+', '−'])[0]]
+        : Array(5).fill(mode === 'addition' ? '+' : '−');
+      const startingNumbers = [random(4, 7), ...shuffled(Array.from({ length: 8 }, (_, index) => index + 8))];
+      return operations.map((operation, index) => {
+        const a = startingNumbers[index];
+        const addition = operation === '+';
+        const b = random(2, Math.min(8, addition ? 20 - a : a));
+        const type = index % 3;
+        let prompt = `${a} ${operation} ${b} = ?`;
+        if (type === 1) {
+          prompt = addition
+            ? `You spot ${a} meteors. Then ${b} more fly by. How many meteors did you see in all?`
+            : `You spot ${a} meteors. Then ${b} disappear. How many can you still see?`;
+        }
+        if (type === 2) {
+          prompt = addition
+            ? `An astronaut has ${a} moon rocks and finds ${b} more. How many rocks does the astronaut have now?`
+            : `An astronaut has ${a} moon rocks and gives away ${b}. How many rocks are left?`;
+        }
+        return { a, b, addition, answer: addition ? a + b : a - b, prompt };
+      });
+    }
+
+    function resetArithmetic(question) {
+      answerInput.value = '';
+      byId('mathHelp').open = false;
+      byId('counterDirections').textContent = question.addition
+        ? `There are ${question.a} purple counters and ${question.b} gold counters. Count them all.`
+        : `Start with ${question.a} counters. ${question.b} are crossed out. Count the ones left.`;
+      const count = question.addition ? question.answer : question.a;
+      const counters = Array.from({ length: count }, (_, i) => {
+        const counter = document.createElement('span');
+        counter.className = 'counter';
+        if (question.addition && i >= question.a) counter.classList.add('added');
+        if (!question.addition && i >= question.answer) counter.classList.add('removed');
+        return counter;
+      });
+      byId('counters').replaceChildren(...counters);
+    }
+
+    // Mission Clock: read analog hands or explore by setting the time.
+    const clockFace = byId('clockFace');
+    const clockHour = byId('clockHour');
+    const timeChoices = byId('timeChoices');
+    const minuteButtons = query('[data-minute]');
     let practiceMinute = 0;
-    let lastQuizTime = -1;
+    let exploringClock = false;
+    let selectedTime = '';
 
     for (let hour = 1; hour <= 12; hour++) {
       clockHour.add(new Option(hour, hour));
@@ -539,88 +946,76 @@
       label.setAttribute('text-anchor', 'middle');
       label.setAttribute('dominant-baseline', 'central');
       label.textContent = hour;
-      clockNumbers.append(label);
+      byId('clockNumbers').append(label);
     }
 
-    function timeLabel(hour, minute) {
-      return `${hour}:${minute === 0 ? '00' : '30'}`;
+    const timeLabel = (hour, minute) => `${hour}:${minute === 0 ? '00' : '30'}`;
+    function drawClock(hour, minute, showAnswer = false) {
+      byId('hourHand').setAttribute('transform', `rotate(${hour % 12 * 30 + minute / 2} 120 120)`);
+      byId('minuteHand').setAttribute('transform', `rotate(${minute * 6} 120 120)`);
+      const hourPosition = minute === 0 ? `on ${hour}` : `halfway between ${hour} and ${hour % 12 + 1}`;
+      clockFace.setAttribute('aria-label', showAnswer
+        ? `Analog clock showing ${timeLabel(hour, minute)}`
+        : `Analog clock. The short hand is ${hourPosition}. The long hand is on ${minute === 0 ? 12 : 6}.`);
     }
 
-    function drawClock(hour, minute, quiz = false) {
-      hourHand.setAttribute('transform', `rotate(${hour % 12 * 30 + minute / 2} 120 120)`);
-      minuteHand.setAttribute('transform', `rotate(${minute * 6} 120 120)`);
-      const hourPosition = minute === 0 ? `at ${hour}` : `halfway between ${hour} and ${hour % 12 + 1}`;
-      const minutePosition = minute === 0 ? 12 : 6;
-      clockFace.setAttribute('aria-label', quiz
-        ? `Analog clock. The short hand is ${hourPosition}. The long hand is at ${minutePosition}.`
-        : `Analog clock showing ${timeLabel(hour, minute)}`);
+    function clockDeck() {
+      const hours = shuffled(Array.from({ length: 12 }, (_, index) => index + 1));
+      return [
+        'The crew is ready for liftoff.',
+        'It’s time for a radio check with Mission Control.',
+        'The astronauts are taking a lunch break.',
+        'The rover is setting out to explore.',
+        'The crew is docking at the space station.'
+      ].map((story, index) => ({
+        hour: hours[index],
+        minute: index % 2 ? 30 : 0,
+        prompt: `${story} What time does the clock show?`
+      }));
     }
 
-    function updateClockPractice() {
-      const hour = Number(clockHour.value);
-      drawClock(hour, practiceMinute);
-      digitalTime.textContent = timeLabel(hour, practiceMinute);
-      minuteButtons.forEach(button => {
-        button.setAttribute('aria-pressed', Number(button.dataset.minute) === practiceMinute);
-      });
-    }
-
-    function newTimeQuestion() {
-      // Choose from all 24 times without repeating the previous clock.
-      const offset = 1 + Math.floor(Math.random() * 23);
-      lastQuizTime = lastQuizTime < 0 ? Math.floor(Math.random() * 24) : (lastQuizTime + offset) % 24;
-      const hour = Math.floor(lastQuizTime / 2) + 1;
-      const minute = lastQuizTime % 2 * 30;
-      const correct = timeLabel(hour, minute);
-      const choices = [timeLabel(hour, 30 - minute), timeLabel(hour % 12 + 1, minute)];
-      choices.splice(Math.floor(Math.random() * 3), 0, correct);
-      drawClock(hour, minute, true);
-      showFeedback(timeFeedback, '');
-      timeChoices.replaceChildren();
-      nextTime.hidden = true;
-      choices.forEach(choice => {
-        const button = document.createElement('button');
-        button.type = 'button';
-        button.className = 'action';
-        button.textContent = choice;
+    function startClockQuestion({ hour, minute }, solved = false) {
+      selectedTime = solved ? timeLabel(hour, minute) : '';
+      drawClock(hour, minute);
+      const choices = shuffled([
+        timeLabel(hour, minute),
+        timeLabel(hour, 30 - minute),
+        timeLabel(hour % 12 + 1, minute)
+      ]);
+      const buttons = choices.map(label => {
+        const button = makeButton(label);
+        button.setAttribute('aria-pressed', label === selectedTime);
         button.addEventListener('click', () => {
-          if (choice === correct) {
-            awardStar();
-            showFeedback(timeFeedback, `That's ${correct}! +1 star ⭐`, 'correct');
-            for (const answer of timeChoices.children) answer.disabled = true;
-            nextTime.hidden = false;
-            nextTime.focus();
-          } else {
-            showFeedback(timeFeedback, 'Try again. Is the long hand on 12 or 6?', 'retry');
-          }
+          selectedTime = label;
+          buttons.forEach(choice => choice.setAttribute('aria-pressed', choice === button));
         });
-        timeChoices.append(button);
+        return button;
       });
-      timeChoices.firstElementChild.focus();
+      timeChoices.replaceChildren(...buttons);
     }
 
-    clockHour.addEventListener('change', updateClockPractice);
-    minuteButtons.forEach(button => {
-      button.addEventListener('click', () => {
-        practiceMinute = Number(button.dataset.minute);
-        updateClockPractice();
-      });
-    });
-    quizClock.addEventListener('click', () => {
-      clockPractice.hidden = true;
-      clockQuiz.hidden = false;
-      newTimeQuestion();
-    });
-    nextTime.addEventListener('click', newTimeQuestion);
-    document.getElementById('backToClock').addEventListener('click', () => {
-      clockQuiz.hidden = true;
-      clockPractice.hidden = false;
-      updateClockPractice();
-      quizClock.focus();
-    });
-    updateClockPractice();
+    function drawPracticeClock() {
+      const hour = Number(clockHour.value);
+      drawClock(hour, practiceMinute, true);
+      byId('digitalTime').textContent = timeLabel(hour, practiceMinute);
+      minuteButtons.forEach(button => button.setAttribute('aria-pressed', Number(button.dataset.minute) === practiceMinute));
+    }
 
-    // Tool 5: Shape facts and equal parts
+    clockHour.addEventListener('change', drawPracticeClock);
+    minuteButtons.forEach(button => button.addEventListener('click', () => {
+      practiceMinute = Number(button.dataset.minute);
+      drawPracticeClock();
+    }));
+    byId('clockMode').addEventListener('click', event => {
+      exploringClock = !exploringClock;
+      event.currentTarget.textContent = exploringClock ? 'Quiz Me' : 'Explore the Clock';
+      byId('clockPractice').hidden = !exploringClock;
+      timeChoices.hidden = exploringClock;
+      missions.clock.explore(exploringClock);
+      if (exploringClock) drawPracticeClock();
+    });
+
+    // Shape Station: identify parts from clues and shade halves or fourths.
     const figures = {
       circle: {
         name: 'Circle',
@@ -651,14 +1046,6 @@
       }
     };
 
-    const shapeChoices = [...document.querySelectorAll('#shapeChoices [data-shape]')];
-    const fractionChoices = [...document.querySelectorAll('#fractionChoices [data-parts]')];
-    const fractionShape = document.getElementById('fractionShape');
-    const shapeFacts = document.getElementById('shapeFacts');
-    const fractionStatus = document.getElementById('fractionStatus');
-    let selectedShape = 'circle';
-    let partCount = 2;
-
     function rectangleParts([left, top, right, bottom], count) {
       const midX = (left + right) / 2;
       const midY = (top + bottom) / 2;
@@ -676,63 +1063,231 @@
       ];
     }
 
-    function updateFractionStatus() {
-      const shaded = fractionShape.querySelectorAll('[aria-pressed="true"]').length;
-      if (shaded === 0) {
-        fractionStatus.textContent = `Shade one part to show 1/${partCount}.`;
-        return;
-      }
-      const whole = shaded === partCount ? ' The whole shape is shaded.' : '';
-      fractionStatus.textContent = `${shaded} of ${partCount} equal parts shaded. That’s ${shaded}/${partCount}.${whole}`;
+    const shapeButtons = query('[data-shape]');
+    const fractionButtons = query('[data-parts]');
+    const fractionShape = byId('fractionShape');
+    let selectedShape = '';
+    let partCount = 0;
+    let exploringShapes = false;
+
+    const shapeClues = {
+      circle: 'The hatch has a curved edge, no straight sides, and no corners.',
+      square: 'The tile has four corners and four sides that are all the same length.',
+      rectangle: 'The window has four corners, two long sides, and two short sides.',
+      triangle: 'The warning sign has three straight sides and three corners.'
+    };
+    const shapeHints = {
+      circle: 'Look for the shape that is round all the way around.',
+      square: 'Look for a shape that is as wide as it is tall, with four equal sides.',
+      rectangle: 'Look for a shape that is wider than it is tall and has four corners.',
+      triangle: 'Count three straight sides.'
+    };
+
+    function shapeDeck() {
+      const names = shuffled(Object.keys(figures));
+      const identify = shape => ({ shape, prompt: `${shapeClues[shape]} Which shape is it?` });
+      const fraction = (shape, parts) => ({
+        shape, parts,
+        prompt: `Split the ${shape} panel into ${parts} equal parts. Shade one part to show ${parts === 2 ? 'one half (1/2)' : 'one fourth (1/4)'}.`
+      });
+      return [identify(names[0]), fraction(names[3], 2), identify(names[1]), fraction(names[2], 4), identify(names[2])];
+    }
+
+    function shadedCount() {
+      return fractionShape.querySelectorAll('[aria-pressed="true"]').length;
+    }
+
+    function updateShading() {
+      const shaded = shadedCount();
+      const amount = `${shaded} of ${partCount} equal parts shaded.`;
+      byId('fractionStatus').textContent = exploringShapes ? `${amount} That’s ${shaded}/${partCount}.` : amount;
+    }
+
+    function outlines(shape) {
+      if (shape === 'circle') return ['M120 30 A80 80 0 0 1 120 190 A80 80 0 0 1 120 30 Z'];
+      if (shape === 'triangle') return ['M120 25 L40 185 H200 Z'];
+      const [left, top, right, bottom] = figures[shape].bounds;
+      return [`M${left} ${top} H${right} V${bottom} H${left} Z`];
     }
 
     function drawShape() {
       const figure = figures[selectedShape];
-      const paths = figure.bounds ? rectangleParts(figure.bounds, partCount) : figure[partCount];
-      shapeFacts.textContent = figure.facts;
-      fractionShape.setAttribute('aria-label', `${figure.name} with ${partCount} equal parts`);
+      const paths = partCount === 0 ? outlines(selectedShape)
+        : figure.bounds ? rectangleParts(figure.bounds, partCount) : figure[partCount];
+      fractionButtons.forEach(button => button.setAttribute('aria-pressed', Number(button.dataset.parts) === partCount));
+      fractionShape.setAttribute('aria-label', partCount ? `${figure.name} divided into ${partCount} equal parts` : figure.name);
       fractionShape.replaceChildren();
-      paths.forEach((path, index) => {
+      for (const [index, path] of paths.entries()) {
         const piece = document.createElementNS(svgNS, 'path');
         piece.setAttribute('d', path);
         piece.setAttribute('class', 'shape-part');
-        piece.setAttribute('tabindex', '0');
-        piece.setAttribute('role', 'button');
-        piece.setAttribute('aria-label', `Part ${index + 1} of ${partCount}`);
-        piece.setAttribute('aria-pressed', 'false');
-        const toggleShade = () => {
-          piece.setAttribute('aria-pressed', piece.getAttribute('aria-pressed') !== 'true');
-          updateFractionStatus();
-        };
-        piece.addEventListener('click', toggleShade);
-        piece.addEventListener('keydown', event => {
-          if (event.key === 'Enter' || event.key === ' ') {
-            event.preventDefault();
-            if (!event.repeat) toggleShade();
-          }
-        });
+        if (partCount) {
+          piece.setAttribute('tabindex', '0');
+          piece.setAttribute('role', 'button');
+          piece.setAttribute('aria-label', `Part ${index + 1} of ${partCount}`);
+          piece.setAttribute('aria-pressed', 'false');
+          const toggleShade = () => {
+            piece.setAttribute('aria-pressed', piece.getAttribute('aria-pressed') !== 'true');
+            updateShading();
+          };
+          piece.addEventListener('click', toggleShade);
+          piece.addEventListener('keydown', event => {
+            if (event.key === ' ' || event.key === 'Enter') {
+              event.preventDefault();
+              if (!event.repeat) toggleShade();
+            }
+          });
+        }
         fractionShape.append(piece);
-      });
-      updateFractionStatus();
+      }
+      if (partCount) updateShading();
+      else byId('fractionStatus').textContent = 'Choose halves or fourths, then tap one piece.';
+      byId('clearShade').disabled = partCount === 0;
     }
 
-    shapeChoices.forEach(button => button.addEventListener('click', () => {
-      if (selectedShape === button.dataset.shape) return;
-      selectedShape = button.dataset.shape;
-      shapeChoices.forEach(choice => choice.setAttribute('aria-pressed', choice === button));
+    function selectShape(shape) {
+      selectedShape = shape;
+      shapeButtons.forEach(button => button.setAttribute('aria-pressed', button.dataset.shape === shape));
+      if (exploringShapes) {
+        byId('shapeFacts').textContent = figures[shape].facts;
+        drawShape();
+      }
+    }
+
+    function startShapeQuestion(question, solved = false) {
+      const dividing = Boolean(question.parts);
+      byId('shapeChoices').hidden = dividing;
+      byId('fractionTools').hidden = !dividing;
+      byId('shapeFacts').hidden = true;
+      partCount = solved ? question.parts || 0 : 0;
+      selectShape(dividing || solved ? question.shape : '');
+      if (!dividing) return;
+      drawShape();
+      if (solved) {
+        fractionShape.firstElementChild.setAttribute('aria-pressed', 'true');
+        updateShading();
+      }
+    }
+
+    shapeButtons.forEach(button => button.addEventListener('click', () => selectShape(button.dataset.shape)));
+    fractionButtons.forEach(button => button.addEventListener('click', () => {
+      const newCount = Number(button.dataset.parts);
+      if (newCount === partCount) return;
+      partCount = newCount;
       drawShape();
     }));
-    fractionChoices.forEach(button => button.addEventListener('click', () => {
-      if (partCount === Number(button.dataset.parts)) return;
-      partCount = Number(button.dataset.parts);
-      fractionChoices.forEach(choice => choice.setAttribute('aria-pressed', choice === button));
-      drawShape();
-    }));
-    document.getElementById('clearShade').addEventListener('click', () => {
+    byId('clearShade').addEventListener('click', () => {
       for (const piece of fractionShape.children) piece.setAttribute('aria-pressed', 'false');
-      updateFractionStatus();
+      updateShading();
     });
-    drawShape();
+    byId('shapeMode').addEventListener('click', event => {
+      exploringShapes = !exploringShapes;
+      event.currentTarget.textContent = exploringShapes ? 'Back to Shape Mission' : 'Explore Shapes';
+      missions.shapes.explore(exploringShapes);
+      if (!exploringShapes) return;
+      byId('shapeChoices').hidden = false;
+      byId('fractionTools').hidden = false;
+      byId('shapeFacts').hidden = false;
+      partCount = 2;
+      selectShape('circle');
+    });
+
+    const answer = (correct, message) => ({ correct, message });
+
+    missions.numline = mountMission('numline', 'rocketRound', 'rocketTools', {
+      deck: rocketDeck,
+      setup: question => {
+        launchPosition = question.start;
+        moveRocket(launchPosition);
+      },
+      check: question => rocketPosition === question.answer
+        ? answer(true, `You landed on planet ${question.answer}!`)
+        : answer(false, `Try again. ${question.hint}`)
+    });
+
+    missions.baseten = mountMission('baseten', 'cargoRound', 'cargoTools', {
+      deck: cargoDeck,
+      setup: () => setCargo(0, 0),
+      check: ({ total }) => {
+        const current = tens * 10 + ones;
+        if (current === total) return answer(true, `Cargo packed! ${tens} tens and ${ones} ones make ${total}.`);
+        return answer(false, `You packed ${current}. Aim for ${total}. Each bundle is worth ten pieces.`);
+      }
+    });
+
+    missions.practice = mountMission('practice', 'mathRound', 'mathTools', {
+      deck: mathDeck,
+      setup: resetArithmetic,
+      check: question => {
+        if (!answerInput.value) return answer(false, 'Type your answer first.');
+        if (Number(answerInput.value) === question.answer) {
+          return answer(true, `${question.a} ${question.addition ? '+' : '−'} ${question.b} = ${question.answer}!`);
+        }
+        return answer(false, 'Try again. Open “Show counters” if you want help counting.');
+      }
+    });
+    mathMode.addEventListener('change', () => missions.practice.restart(true));
+    answerInput.addEventListener('keydown', event => {
+      if (event.key !== 'Enter') return;
+      event.preventDefault();
+      if (!event.repeat) missions.practice.submit();
+    });
+
+    missions.clock = mountMission('clock', 'clockRound', 'clockTools', {
+      deck: clockDeck,
+      setup: startClockQuestion,
+      check: ({ hour, minute }) => {
+        if (!selectedTime) return answer(false, 'Choose a time first.');
+        const time = timeLabel(hour, minute);
+        return selectedTime === time
+          ? answer(true, `Mission Control confirms ${time}!`)
+          : answer(false, 'Try again. The long hand on 12 means :00. The long hand on 6 means :30.');
+      }
+    });
+
+    missions.shapes = mountMission('shapes', 'shapeRound', 'shapeTools', {
+      deck: shapeDeck,
+      setup: startShapeQuestion,
+      check: ({ shape, parts }) => {
+        if (parts) {
+          if (partCount !== parts) return answer(false, `First split the panel into ${parts} equal parts.`);
+          if (shadedCount() !== 1) return answer(false, 'Shade exactly one piece. Tap a shaded piece to clear it.');
+          return answer(true, `You shaded 1/${parts} of the ${shape}!`);
+        }
+        if (!selectedShape) return answer(false, 'Choose a shape first.');
+        return selectedShape === shape
+          ? answer(true, figures[shape].facts)
+          : answer(false, `Try again. ${shapeHints[shape]}`);
+      }
+    });
+
+    // Certificate details are used for printing and stay in this page session.
+    const dateInput = byId('completionDate');
+    const today = new Date();
+    dateInput.value = [
+      today.getFullYear(), String(today.getMonth() + 1).padStart(2, '0'), String(today.getDate()).padStart(2, '0')
+    ].join('-');
+    byId('certificateForm').addEventListener('submit', event => {
+      event.preventDefault();
+      if (completed.size !== missionIds.length) return;
+      const nameInput = byId('studentName');
+      const name = nameInput.value.trim();
+      if (!name) {
+        nameInput.setCustomValidity('Enter the student’s name.');
+        nameInput.reportValidity();
+        return;
+      }
+      byId('printedName').textContent = name;
+      byId('printedDate').textContent = new Intl.DateTimeFormat('en-US', { dateStyle: 'long' }).format(
+        new Date(dateInput.value + 'T12:00:00')
+      );
+      byId('printedProgram').textContent = byId('workbookComplete').checked
+        ? 'Grade 1 Online Math Lab & Grade 1 Math Workbook'
+        : 'Grade 1 Online Math Lab';
+      window.print();
+    });
+    byId('studentName').addEventListener('input', event => event.currentTarget.setCustomValidity(''));
+    updateProgress();
   </script>
 </body>
 </html>
